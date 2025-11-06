@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda Gadget Ceria! ✨</title>
+    <style>
+        /* FONTS GOOGLE: Coba gunakan font seperti 'Quicksand', 'Nunito', atau 'Cabin Sketch' */
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap');
+
+        /* GLOBAL RESET & FONT */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif; /* Font yang lebih lucu */
+            background-color: #FFF0F5; /* Warna pink muda ceria */
+            color: #4B0082; /* Warna ungu gelap */
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+        a {
+            text-decoration: none;
+            color: #FF69B4; /* Link pink cerah */
+            transition: color 0.3s, transform 0.2s;
+        }
+        a:hover {
+            color: #FF1493; /* Link pink lebih gelap */
+            transform: scale(1.05);
+        }
+
+        /* HEADER */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.95); /* Sedikit transparan */
+            backdrop-filter: blur(5px); /* Efek blur lembut */
+            padding: 12px 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Shadow lebih lembut */
+            z-index: 9999;
+            border-bottom: 2px solid #FFD700; /* Border kuning ceria */
+        }
+        .header .logo img {
+            width: 45px; /* Ukuran logo */
+            height: auto;
+            border-radius: 50%; /* Bulatkan logo */
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); /* Efek glow kuning */
+        }
+        .header nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+        .header nav ul li a {
+            color: #4B0082; /* Teks navbar ungu */
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 8px 12px;
+            border-radius: 10px; /* Bulatkan item navbar */
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .header nav ul li a:hover {
+            background-color: #FFD700; /* Latar kuning saat hover */
+            color: #FFFFFF;
+        }
+        .header nav ul li .login-button {
+            background-color: #FF69B4; /* Pink cerah */
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 20px; /* Sangat membulat */
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(255, 105, 180, 0.4);
+        }
+        .header nav ul li .login-button:hover {
+            background-color: #FF1493;
+            transform: translateY(-2px);
+        }
+
+        /* HERO (Home/Deskripsi Website) */
+        .hero {
+            padding-top: 100px;
+            padding-bottom: 60px;
+            text-align: center;
+            background: linear-gradient(180deg, #ADD8E6 0%, #E0FFFF 100%); /* Gradien biru muda */
+            color: #4B0082;
+            position: relative;
+            overflow: hidden; /* Untuk efek dekorasi */
+            border-bottom: 5px dashed #98FB98; /* Border putus-putus lucu */
+        }
+        .hero::before { /* Dekorasi awan */
+            content: '☁️';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            font-size: 4rem;
+            opacity: 0.5;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+        .hero::after { /* Dekorasi awan lain */
+            content: '☁️';
+            position: absolute;
+            bottom: 30px;
+            right: 15%;
+            font-size: 3rem;
+            opacity: 0.6;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: #FF69B4; /* Pink cerah */
+            margin-bottom: 15px;
+            text-shadow: 2px 2px #FFD700; /* Shadow warna kuning */
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin: 0 auto 35px;
+            max-width: 800px;
+            color: #6A5ACD; /* Ungu kebiruan */
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #FFD700; /* Kuning ceria */
+            color: #4B0082; /* Teks ungu */
+            padding: 15px 30px;
+            border-radius: 30px; /* Sangat membulat */
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .cta-button:hover {
+            background-color: #FFA500; /* Oranye saat hover */
+            transform: scale(1.08); /* Efek melayang dan membesar */
+        }
+
+        /* CAROUSEL (Slider Dinamis) */
+        .carousel-section {
+            padding: 70px 20px;
+            background-color: #FFFAF0; /* Latar krem lembut */
+            text-align: center;
+            position: relative;
+        }
+        .carousel-section h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 45px;
+            color: #FF69B4; /* Pink cerah */
+            text-shadow: 1px 1px #FFD700;
+        }
+        .carousel-container {
+            position: relative;
+            max-width: 950px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px; /* Lebih membulat */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15); /* Shadow lebih kuat */
+            border: 4px dashed #87CEFA; /* Border putus-putus biru muda */
+            background-color: #FFFFFF;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+        }
+        .slide img {
+            width: 100%;
+            height: 500px; /* Tinggi gambar slider */
+            object-fit: contain; /* Gambar tidak terpotong */
+            background-color: #FFFFFF; /* Latar putih di area kosong gambar */
+            border-radius: 15px;
+            padding: 15px; /* Jarak gambar dari border container */
+        }
+        .slide-active {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* Navigasi Slider */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 25px;
+            background-color: rgba(255, 105, 180, 0.7); /* Tombol pink transparan */
+            border-radius: 50%; /* Tombol bulat */
+            width: 55px;
+            height: 55px;
+            line-height: 25px; /* Pusatkan teks/ikon */
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .next { right: 20px; }
+        .prev { left: 20px; }
+        .prev:hover, .next:hover {
+            background-color: #FF1493; /* Pink solid saat hover */
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Indikator Titik */
+        .dots-container {
+            text-align: center;
+            padding: 20px 0 0;
+        }
+        .dot {
+            cursor: pointer;
+            height: 14px;
+            width: 14px;
+            margin: 0 6px;
+            background-color: #FFB6C1; /* Dot pink muda */
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.4s ease, transform 0.3s;
+        }
+        .dot-active, .dot:hover {
+            background-color: #FF69B4; /* Dot pink cerah saat aktif/hover */
+            transform: scale(1.25);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #ADD8E6; /* Biru muda ceria */
+            color: #4B0082; /* Teks ungu */
+            text-align: center;
+            padding: 35px 10px;
+            font-size: 1rem;
+            border-top: 3px solid #FFD700; /* Border kuning ceria */
+        }
+        footer a {
+            color: #6A5ACD; /* Link ungu kebiruan */
+            margin: 0 12px;
+            font-weight: 700;
+        }
+        footer a:hover {
+            color: #4B0082;
+            text-decoration: underline;
+        }
+
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header { padding: 10px 15px; }
+            .header nav ul { gap: 10px; }
+            .header .logo img { width: 35px; }
+            .header nav ul li a { font-size: 0.9rem; padding: 6px 8px; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.1rem; }
+            .cta-button { padding: 12px 25px; font-size: 1.1rem; }
+            .carousel-section h2 { font-size: 2.2rem; }
+            .slide img { height: 350px; }
+            .prev, .next { font-size: 20px; width: 45px; height: 45px; line-height: 20px; }
+            .dots-container .dot { height: 10px; width: 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .header { flex-direction: column; padding: 10px; }
+            .header nav ul { margin-top: 10px; flex-wrap: wrap; justify-content: center; gap: 8px; }
+            .header .logo { margin-bottom: 5px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .cta-button { padding: 10px 20px; font-size: 1rem; }
+            .carousel-section h2 { font-size: 1.8rem; margin-bottom: 30px; }
+            .slide img { height: 250px; padding: 10px; }
+            .prev, .next { font-size: 18px; width: 40px; height: 40px; line-height: 20px; }
+            .hero::before, .hero::after { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="logo.jpg" alt="Logo TechGadget Pro Lucu">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Rumah 🏡</a></li>
+                <li><a href="#deskripsi">Tentang Kami ✨</a></li>
+                <li><a href="#produk">Harta Karun Gadget 💎</a></li>
+                <li><a href="#kontak">Halo Kita! 📞</a></li>
+                <li><a href="index.html" class="login-button">Masuk Akun 😊</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>TechGadget Pro: Dunia Penuh Keceriaan Teknologi! 🚀</h1>
+        <p id="deskripsi">
+            **TechGadget Pro** adalah rumah bagi gadget paling imut dan canggih! Temukan perangkat pintar yang akan membuat harimu penuh warna dan tugasmu jadi lebih asyik. Kami punya semua yang kamu butuhkan untuk petualangan digitalmu!
+        </p>
+        <a href="#produk" class="cta-button">Intip Koleksi Lucu Kami! 💖</a>
+    </section>
+
+    <section class="carousel-section" id="produk">
+        <h2>Gadget-Gadget Pilihan yang Bikin Gemes! 🤩</h2>
+        <div class="carousel-container">
+            <div class="slide slide-active">
+                <img src="belakang.jpg" alt="Gadget Lucu dari Belakang" title="Gadget Unik & Lucu">
+            </div>
+            <div class="slide">
+                <img src="case.jpg" alt="Casing Pelindung Gemas" title="Casing Protektif Ceria">
+            </div>
+            <div class="slide">
+                <img src="depan.jpg" alt="Tampilan Depan Gadget Canggih" title="Desain Imut Kekinian">
+            </div>
+            <div class="slide">
+                <img src="logo.jpg" alt="Logo Produk Fitur" title="Teknologi Powerful & Ceria">
+            </div>
+            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+        </div>
+
+        <div class="dots-container">
+            <span class="dot dot-active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+        </div>
+    </section>
+
+    <footer id="kontak">
+        <p>Dengan Cinta dari TechGadget Pro! ❤️ &copy; 2025</p>
+        <div>
+            <a href="#">Tanya Jawab Imut ❓</a> |
+            <a href="#">Petunjuk Jalan Kami 🗺️</a> |
+            <a href="#">Cerita Kami 📖</a>
+        </div>
+    </footer>
+
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slide");
+            let dots = document.getElementsByClassName("dot");
+
+            if (n > slides.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = slides.length }
+
+            for (i = 0; i < slides.length; i++) {
+                slides[i].className = slides[i].className.replace(" slide-active", "");
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" dot-active", "");
+            }
+
+            slides[slideIndex - 1].className += " slide-active";
+            dots[slideIndex - 1].className += " dot-active";
+        }
+    </script>
+</body>
+</html>
